@@ -1,0 +1,28 @@
+name: Build Eclipse iOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  build:
+    name: iOS
+    runs-on: macos-15-intel
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          target: iOS
+          configure-args: -DCMAKE_OSX_ARCHITECTURES=arm64
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: eclipse-ios-binds
+          path: ${{ steps.build.outputs.build-output }}

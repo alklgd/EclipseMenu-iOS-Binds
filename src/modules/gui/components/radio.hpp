@@ -1,0 +1,46 @@
+#pragma once
+#include <functional>
+#include "base-component.hpp"
+
+namespace eclipse::gui {
+    /// @brief Radio button component for selecting one of the options.
+    class RadioButtonComponent : public Component {
+    public:
+        explicit RadioButtonComponent(std::string id, std::string title, int value);
+
+        void onUpdate() override {}
+
+        /// @brief Set a callback function to be called when the component value changes.
+        RadioButtonComponent* callback(Function<void(int)>&& func);
+
+        /// @brief Get the radio button value.
+        [[nodiscard]] int getValue() const;
+
+        /// @brief Set the radio button value.
+        void setValue(int value) const;
+
+        [[nodiscard]] int getChoice() const;
+
+        /// @brief Allows to set keybinds for the radio button.
+        RadioButtonComponent* handleKeybinds();
+
+        [[nodiscard]] std::string const& getId() const override;
+        [[nodiscard]] std::string const& getTitle() const override;
+        [[nodiscard]] bool hasKeybind() const;
+
+        void triggerCallback(int value);
+
+        RadioButtonComponent* setDescription(std::string description) override;
+
+        RadioButtonComponent* markCheat(int fallbackValue = 0);
+        [[nodiscard]] int getCheatFallback() const;
+
+    private:
+        std::string m_id;
+        std::string m_title;
+        int m_value;
+        int m_cheatFallback = 0;
+        Function<void(int)> m_callback;
+        bool m_hasKeybind = false;
+    };
+}

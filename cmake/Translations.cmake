@@ -1,0 +1,20 @@
+include(FetchContent)
+
+if (DEFINED ENV{ECLIPSE_TRANSLATIONS_REPO_PATH})
+    set(TRANSLATIONS_PATH $ENV{ECLIPSE_TRANSLATIONS_REPO_PATH})
+    add_subdirectory(${TRANSLATIONS_PATH} ${CMAKE_BINARY_DIR}/eclipse_translations)
+else()
+    FetchContent_Declare(
+        eclipse_translations
+        GIT_REPOSITORY https://git.eclipse.menu/EclipseMenu/translations.git
+        GIT_TAG main
+        GIT_SHALLOW TRUE
+        UPDATE_DISCONNECTED FALSE
+    )
+
+    FetchContent_MakeAvailable(eclipse_translations)
+
+    set(TRANSLATIONS_PATH ${eclipse_translations_SOURCE_DIR})
+endif()
+
+setup_translations(${PROJECT_NAME})
